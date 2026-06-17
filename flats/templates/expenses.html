@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Expenses</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Header -->
+    <header class="text-center bg-dark text-white py-4">
+        <h1>Monthly Expenses</h1>
+    </header>
+
+    
+
+    <!-- Expenses Table -->
+    <section class="container my-4">
+        <h2 class="text-center mb-3">Expense Details</h2>
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Description</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Bill Photo</th>
+
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in expenses %}
+                <tr>
+                    <td>{{ expense.description }}</td>
+                    <td>₹ {{ expense.amount }}</td>
+                    <td>{{ expense.date }}</td>
+        <td>
+            {% if expense.bill_photo %}
+            <a href="{{ expense.bill_photo.url }}" target="_blank" 
+            class="btn btn-sm btn-info px-3 py-2">📷 View Bill</a>
+            {% else %}
+            <span class="text-muted">No Bill</span>
+            {% endif %}
+        </td>                   
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Navigation -->
+    <footer class="text-center my-4">
+        <a href="{% url 'home' %}" class="btn btn-secondary mx-2">Back to Dashboard</a>
+      
+    </footer>
+
+</body>
+</html>

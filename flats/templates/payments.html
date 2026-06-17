@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Manage Payments</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <!-- Header -->
+    <header class="text-center bg-dark text-white py-4">
+        <h1>Payments Status</h1>
+    </header>
+
+    
+
+    <!-- Payments Table -->
+    <section class="container my-4">
+        
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Flat No</th>
+                    <th>Owner Name</th>
+                    <th>Month</th>
+                    <th>Amount Paid</th>
+                    <th>Status</th>
+                    
+                </tr>
+            </thead>
+            <tbody>
+                {% for payment in payments %}
+                <tr>
+                    <td>{{ payment.flat.flat_no }}</td>
+                    <td>{{ payment.flat.owner_name }}</td>
+                    <td>{{ payment.month }}</td>
+                    <td>₹ {{ payment.amount }}</td>
+                    <td>
+                        {% if payment.status == 'Paid' %}
+                            <span class="badge bg-success">Paid</span>
+                        {% else %}
+                            <span class="badge bg-danger">Unpaid</span>
+                        {% endif %}
+                    </td>
+                    
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Navigation -->
+    <footer class="text-center my-4">
+        <a href="{% url 'home' %}" class="btn btn-secondary mx-2">Back to Dashboard</a>
+        
+    </footer>
+
+</body>
+</html>
